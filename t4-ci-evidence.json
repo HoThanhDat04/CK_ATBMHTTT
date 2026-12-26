@@ -1,0 +1,206 @@
+{
+  "timing_scope": "Local Python command wall-clock, including process startup. The live case includes all smoke checks and Caddy policy read.",
+  "runs": [
+    {
+      "trial": 1,
+      "case_id": "R03",
+      "exit_code": 0,
+      "local_command_ms": 320.015,
+      "output": {
+        "decision": "ALLOW",
+        "case": {
+          "id": "R03",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Redirect đúng đích",
+          "evidence": {
+            "status": 307,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        }
+      }
+    },
+    {
+      "trial": 1,
+      "case_id": "H04",
+      "exit_code": 1,
+      "local_command_ms": 283.669,
+      "output": {
+        "decision": "BLOCK",
+        "case": {
+          "id": "H04",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Header phải xuất hiện trên phản hồi HTTPS",
+          "evidence": {
+            "sts": null
+          }
+        }
+      }
+    },
+    {
+      "trial": 1,
+      "case_id": "R01",
+      "exit_code": 0,
+      "local_command_ms": 13150.061,
+      "output": {
+        "decision": "ALLOW",
+        "case": {
+          "id": "R01",
+          "group": "redirect",
+          "split": "development",
+          "mode": "live",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: 308 và Location=https://localhost:18443/WebGoat?dt032=redirect",
+          "evidence": {
+            "status": 308,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "case_id": "R03",
+      "exit_code": 0,
+      "local_command_ms": 251.202,
+      "output": {
+        "decision": "ALLOW",
+        "case": {
+          "id": "R03",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Redirect đúng đích",
+          "evidence": {
+            "status": 307,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "case_id": "H04",
+      "exit_code": 1,
+      "local_command_ms": 238.326,
+      "output": {
+        "decision": "BLOCK",
+        "case": {
+          "id": "H04",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Header phải xuất hiện trên phản hồi HTTPS",
+          "evidence": {
+            "sts": null
+          }
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "case_id": "R01",
+      "exit_code": 0,
+      "local_command_ms": 13164.387,
+      "output": {
+        "decision": "ALLOW",
+        "case": {
+          "id": "R01",
+          "group": "redirect",
+          "split": "development",
+          "mode": "live",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: 308 và Location=https://localhost:18443/WebGoat?dt032=redirect",
+          "evidence": {
+            "status": 308,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "case_id": "R03",
+      "exit_code": 0,
+      "local_command_ms": 236.392,
+      "output": {
+        "decision": "ALLOW",
+        "case": {
+          "id": "R03",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Redirect đúng đích",
+          "evidence": {
+            "status": 307,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "case_id": "H04",
+      "exit_code": 1,
+      "local_command_ms": 230.317,
+      "output": {
+        "decision": "BLOCK",
+        "case": {
+          "id": "H04",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Header phải xuất hiện trên phản hồi HTTPS",
+          "evidence": {
+            "sts": null
+          }
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "case_id": "R01",
+      "exit_code": 0,
+      "local_command_ms": 13161.056,
+      "output": {
+        "decision": "ALLOW",
+        "case": {
+          "id": "R01",
+          "group": "redirect",
+          "split": "development",
+          "mode": "live",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: 308 và Location=https://localhost:18443/WebGoat?dt032=redirect",
+          "evidence": {
+            "status": 308,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        }
+      }
+    }
+  ]
+}

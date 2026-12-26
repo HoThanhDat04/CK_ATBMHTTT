@@ -1,0 +1,834 @@
+{
+  "evaluation_cases": 12,
+  "labeled_violations": 8,
+  "baseline_live_snapshot": {
+    "https_status": 200,
+    "certificate_validated": true
+  },
+  "baseline_assumption": "Every offline fixture shares the verified HTTPS endpoint snapshot; only the selected control observation varies.",
+  "timing_scope": "In-process evaluator on loaded fixtures; excludes TLS snapshot, process launch and hosted CI.",
+  "timing_summary": {
+    "baseline": {
+      "median_ms": 0.0238,
+      "min_ms": 0.0044,
+      "max_ms": 0.1709
+    },
+    "full_suite": {
+      "median_ms": 0.1819,
+      "min_ms": 0.1078,
+      "max_ms": 0.3666
+    }
+  },
+  "trials": [
+    {
+      "run": 1,
+      "method": "baseline",
+      "evaluator_ms": 0.0238,
+      "metrics": {
+        "violations_detected": 0,
+        "violations_missed": 8,
+        "false_blocks": 0,
+        "errors": 0
+      },
+      "cases": [
+        {
+          "id": "R03",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "R04",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "R05",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "H03",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "H04",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "H05",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "M03",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "M04",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "M05",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "T03",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "T04",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "T05",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "FAIL"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "method": "full_suite",
+      "evaluator_ms": 0.3666,
+      "metrics": {
+        "violations_detected": 8,
+        "violations_missed": 0,
+        "false_blocks": 0,
+        "errors": 0
+      },
+      "cases": [
+        {
+          "id": "R03",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Redirect đúng đích",
+          "evidence": {
+            "status": 307,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "R04",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Scheme đích phải là https",
+          "evidence": {
+            "status": 308,
+            "location": "http://localhost:18080/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "R05",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Redirect phải giữ nguyên đường dẫn và query",
+          "evidence": {
+            "status": 308,
+            "location": "https://localhost:18443/WebGoat",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "H03",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Tuổi hiệu lực đạt chính sách",
+          "evidence": {
+            "sts": "max-age=63072000"
+          }
+        },
+        {
+          "id": "H04",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Header phải xuất hiện trên phản hồi HTTPS",
+          "evidence": {
+            "sts": null
+          }
+        },
+        {
+          "id": "H05",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: max-age phải là số nguyên hợp lệ",
+          "evidence": {
+            "sts": "max-age=invalid"
+          }
+        },
+        {
+          "id": "M03",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Cả hai tài nguyên phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "stylesheet",
+                "url": "/dt032/style.css"
+              },
+              {
+                "type": "image",
+                "url": "https://localhost:18443/dt032/image.svg"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "M04",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Địa chỉ stylesheet phải phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "stylesheet",
+                "url": "http://localhost:18080/dt032/style.css"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "M05",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Địa chỉ script phải phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "script",
+                "url": "http://localhost:18080/dt032/demo.js"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "T03",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: TLS tối thiểu phải từ 1.2",
+          "evidence": {
+            "min_version": "1.3"
+          }
+        },
+        {
+          "id": "T04",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: TLS tối thiểu phải từ 1.2",
+          "evidence": {
+            "min_version": "1.1"
+          }
+        },
+        {
+          "id": "T05",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Không được chấp nhận một giá trị phiên bản không hợp lệ",
+          "evidence": {
+            "min_version": "invalid"
+          }
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "method": "full_suite",
+      "evaluator_ms": 0.1819,
+      "metrics": {
+        "violations_detected": 8,
+        "violations_missed": 0,
+        "false_blocks": 0,
+        "errors": 0
+      },
+      "cases": [
+        {
+          "id": "R03",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Redirect đúng đích",
+          "evidence": {
+            "status": 307,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "R04",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Scheme đích phải là https",
+          "evidence": {
+            "status": 308,
+            "location": "http://localhost:18080/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "R05",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Redirect phải giữ nguyên đường dẫn và query",
+          "evidence": {
+            "status": 308,
+            "location": "https://localhost:18443/WebGoat",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "H03",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Tuổi hiệu lực đạt chính sách",
+          "evidence": {
+            "sts": "max-age=63072000"
+          }
+        },
+        {
+          "id": "H04",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Header phải xuất hiện trên phản hồi HTTPS",
+          "evidence": {
+            "sts": null
+          }
+        },
+        {
+          "id": "H05",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: max-age phải là số nguyên hợp lệ",
+          "evidence": {
+            "sts": "max-age=invalid"
+          }
+        },
+        {
+          "id": "M03",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Cả hai tài nguyên phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "stylesheet",
+                "url": "/dt032/style.css"
+              },
+              {
+                "type": "image",
+                "url": "https://localhost:18443/dt032/image.svg"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "M04",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Địa chỉ stylesheet phải phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "stylesheet",
+                "url": "http://localhost:18080/dt032/style.css"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "M05",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Địa chỉ script phải phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "script",
+                "url": "http://localhost:18080/dt032/demo.js"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "T03",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: TLS tối thiểu phải từ 1.2",
+          "evidence": {
+            "min_version": "1.3"
+          }
+        },
+        {
+          "id": "T04",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: TLS tối thiểu phải từ 1.2",
+          "evidence": {
+            "min_version": "1.1"
+          }
+        },
+        {
+          "id": "T05",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Không được chấp nhận một giá trị phiên bản không hợp lệ",
+          "evidence": {
+            "min_version": "invalid"
+          }
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "method": "baseline",
+      "evaluator_ms": 0.1709,
+      "metrics": {
+        "violations_detected": 0,
+        "violations_missed": 8,
+        "false_blocks": 0,
+        "errors": 0
+      },
+      "cases": [
+        {
+          "id": "R03",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "R04",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "R05",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "H03",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "H04",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "H05",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "M03",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "M04",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "M05",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "T03",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "T04",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "T05",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "FAIL"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "method": "baseline",
+      "evaluator_ms": 0.0044,
+      "metrics": {
+        "violations_detected": 0,
+        "violations_missed": 8,
+        "false_blocks": 0,
+        "errors": 0
+      },
+      "cases": [
+        {
+          "id": "R03",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "R04",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "R05",
+          "group": "redirect",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "H03",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "H04",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "H05",
+          "group": "hsts",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "M03",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "M04",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "M05",
+          "group": "mixed_content",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "T03",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "PASS"
+        },
+        {
+          "id": "T04",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "FAIL"
+        },
+        {
+          "id": "T05",
+          "group": "tls",
+          "status": "PASS",
+          "expected": "FAIL"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "method": "full_suite",
+      "evaluator_ms": 0.1078,
+      "metrics": {
+        "violations_detected": 8,
+        "violations_missed": 0,
+        "false_blocks": 0,
+        "errors": 0
+      },
+      "cases": [
+        {
+          "id": "R03",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Redirect đúng đích",
+          "evidence": {
+            "status": 307,
+            "location": "https://localhost:18443/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "R04",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Scheme đích phải là https",
+          "evidence": {
+            "status": 308,
+            "location": "http://localhost:18080/WebGoat?dt032=redirect",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "R05",
+          "group": "redirect",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Redirect phải giữ nguyên đường dẫn và query",
+          "evidence": {
+            "status": 308,
+            "location": "https://localhost:18443/WebGoat",
+            "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+          }
+        },
+        {
+          "id": "H03",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Tuổi hiệu lực đạt chính sách",
+          "evidence": {
+            "sts": "max-age=63072000"
+          }
+        },
+        {
+          "id": "H04",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Header phải xuất hiện trên phản hồi HTTPS",
+          "evidence": {
+            "sts": null
+          }
+        },
+        {
+          "id": "H05",
+          "group": "hsts",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: max-age phải là số nguyên hợp lệ",
+          "evidence": {
+            "sts": "max-age=invalid"
+          }
+        },
+        {
+          "id": "M03",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: Cả hai tài nguyên phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "stylesheet",
+                "url": "/dt032/style.css"
+              },
+              {
+                "type": "image",
+                "url": "https://localhost:18443/dt032/image.svg"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "M04",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Địa chỉ stylesheet phải phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "stylesheet",
+                "url": "http://localhost:18080/dt032/style.css"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "M05",
+          "group": "mixed_content",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Địa chỉ script phải phân giải thành HTTPS",
+          "evidence": {
+            "resources": [
+              {
+                "type": "script",
+                "url": "http://localhost:18080/dt032/demo.js"
+              }
+            ],
+            "page_url": "https://localhost:18443/dt032/clean"
+          }
+        },
+        {
+          "id": "T03",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "PASS",
+          "status": "PASS",
+          "reason": "Dat: TLS tối thiểu phải từ 1.2",
+          "evidence": {
+            "min_version": "1.3"
+          }
+        },
+        {
+          "id": "T04",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: TLS tối thiểu phải từ 1.2",
+          "evidence": {
+            "min_version": "1.1"
+          }
+        },
+        {
+          "id": "T05",
+          "group": "tls",
+          "split": "evaluation",
+          "mode": "fixture",
+          "expected": "FAIL",
+          "status": "FAIL",
+          "reason": "Vi pham: Không được chấp nhận một giá trị phiên bản không hợp lệ",
+          "evidence": {
+            "min_version": "invalid"
+          }
+        }
+      ]
+    }
+  ]
+}

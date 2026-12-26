@@ -1,0 +1,68 @@
+{
+  "exit_code": 0,
+  "local_command_ms": 12984.9909,
+  "output": {
+    "decision": "ALLOW",
+    "cases": [
+      {
+        "id": "R01",
+        "group": "redirect",
+        "split": "development",
+        "mode": "live",
+        "expected": "PASS",
+        "status": "PASS",
+        "reason": "Dat: 308 và Location=https://localhost:18443/WebGoat?dt032=redirect",
+        "evidence": {
+          "status": 308,
+          "location": "https://localhost:18443/WebGoat?dt032=redirect",
+          "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+        }
+      },
+      {
+        "id": "H01",
+        "group": "hsts",
+        "split": "development",
+        "mode": "live",
+        "expected": "PASS",
+        "status": "PASS",
+        "reason": "Dat: Có Strict-Transport-Security với max-age tối thiểu 31536000",
+        "evidence": {
+          "sts": "max-age=31536000",
+          "path": "/WebGoat/login"
+        }
+      },
+      {
+        "id": "M01",
+        "group": "mixed_content",
+        "split": "development",
+        "mode": "live",
+        "expected": "PASS",
+        "status": "PASS",
+        "reason": "Dat: Các URL tài nguyên quan sát đều là HTTPS sau khi phân giải",
+        "evidence": {
+          "page_url": "https://localhost:18443/dt032/clean",
+          "resources": [
+            {
+              "type": "image",
+              "url": "https://localhost:18443/dt032/image.svg"
+            }
+          ]
+        }
+      },
+      {
+        "id": "T01",
+        "group": "tls",
+        "split": "development",
+        "mode": "live",
+        "expected": "PASS",
+        "status": "PASS",
+        "reason": "Dat: Chính sách tối thiểu TLS 1.2 và HTTPS truy cập được với CA lab",
+        "evidence": {
+          "min_version": "1.2",
+          "negotiated": "TLSv1.3",
+          "lab_ca_validated": true
+        }
+      }
+    ]
+  }
+}

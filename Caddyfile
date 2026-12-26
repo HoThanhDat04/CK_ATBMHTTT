@@ -1,0 +1,27 @@
+{
+    skip_install_trust
+    auto_https disable_redirects
+}
+
+http://localhost:18080 {
+    redir https://localhost:18443{uri} 308
+}
+
+https://localhost:18443 {
+    tls internal {
+        protocols tls1.2 tls1.3
+    }
+    header Strict-Transport-Security "max-age=31536000"
+    handle /dt032/clean {
+        header Content-Type "text/html; charset=utf-8"
+        respond "<!doctype html><title>DT032</title><img src='/dt032/image.svg' alt='DT032'>" 200
+    }
+    handle /dt032/image.svg {
+        header Content-Type "image/svg+xml"
+        respond `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="green"/></svg>` 200
+    }
+    handle {
+        reverse_proxy webgoat:8080
+    }
+}
+

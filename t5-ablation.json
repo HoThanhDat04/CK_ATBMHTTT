@@ -1,0 +1,55 @@
+{
+  "evaluation_cases": 12,
+  "reference": {
+    "violations_detected": 8,
+    "violations_missed": 0,
+    "false_blocks": 0,
+    "errors": 0
+  },
+  "ablations": [
+    {
+      "disabled": "redirect",
+      "violations_detected": 6,
+      "violations_missed": 2,
+      "false_blocks": 0,
+      "errors": 0,
+      "newly_missed": [
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "disabled": "hsts",
+      "violations_detected": 6,
+      "violations_missed": 2,
+      "false_blocks": 0,
+      "errors": 0,
+      "newly_missed": [
+        "H04",
+        "H05"
+      ]
+    },
+    {
+      "disabled": "mixed_content",
+      "violations_detected": 6,
+      "violations_missed": 2,
+      "false_blocks": 0,
+      "errors": 0,
+      "newly_missed": [
+        "M04",
+        "M05"
+      ]
+    },
+    {
+      "disabled": "tls",
+      "violations_detected": 6,
+      "violations_missed": 2,
+      "false_blocks": 0,
+      "errors": 0,
+      "newly_missed": [
+        "T04",
+        "T05"
+      ]
+    }
+  ]
+}

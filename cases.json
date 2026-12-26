@@ -1,0 +1,285 @@
+[
+  {
+    "id": "R01",
+    "group": "redirect",
+    "split": "development",
+    "mode": "live",
+    "expected": "PASS",
+    "observation": "GET /WebGoat?dt032=redirect qua HTTP",
+    "rule": "308 và Location=https://localhost:18443/WebGoat?dt032=redirect",
+    "evidence": "status, Location"
+  },
+  {
+    "id": "R02",
+    "group": "redirect",
+    "split": "development",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "Phản hồi HTTP 200",
+    "rule": "HTTP phải chuyển hướng đến điểm cuối HTTPS đã định",
+    "evidence": "status",
+    "input": {
+      "status": 200,
+      "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+    }
+  },
+  {
+    "id": "R03",
+    "group": "redirect",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "PASS",
+    "observation": "307 và Location HTTPS đúng host, cổng, đường dẫn và query",
+    "rule": "Redirect đúng đích",
+    "evidence": "status, Location",
+    "input": {
+      "status": 307,
+      "location": "https://localhost:18443/WebGoat?dt032=redirect",
+      "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+    }
+  },
+  {
+    "id": "R04",
+    "group": "redirect",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "308 và Location dùng scheme http",
+    "rule": "Scheme đích phải là https",
+    "evidence": "status, Location",
+    "input": {
+      "status": 308,
+      "location": "http://localhost:18080/WebGoat?dt032=redirect",
+      "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+    }
+  },
+  {
+    "id": "R05",
+    "group": "redirect",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "308 và Location HTTPS đúng origin nhưng mất query",
+    "rule": "Redirect phải giữ nguyên đường dẫn và query",
+    "evidence": "status, Location",
+    "input": {
+      "status": 308,
+      "location": "https://localhost:18443/WebGoat",
+      "expected_location": "https://localhost:18443/WebGoat?dt032=redirect"
+    }
+  },
+  {
+    "id": "H01",
+    "group": "hsts",
+    "split": "development",
+    "mode": "live",
+    "expected": "PASS",
+    "observation": "Phản hồi HTTPS ở /WebGoat/",
+    "rule": "Có Strict-Transport-Security với max-age tối thiểu 31536000",
+    "evidence": "header HTTPS"
+  },
+  {
+    "id": "H02",
+    "group": "hsts",
+    "split": "development",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "max-age=0",
+    "rule": "Tuổi hiệu lực phải đạt chính sách của lab",
+    "evidence": "header HTTPS",
+    "input": {
+      "sts": "max-age=0"
+    }
+  },
+  {
+    "id": "H03",
+    "group": "hsts",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "PASS",
+    "observation": "max-age=63072000",
+    "rule": "Tuổi hiệu lực đạt chính sách",
+    "evidence": "header HTTPS",
+    "input": {
+      "sts": "max-age=63072000"
+    }
+  },
+  {
+    "id": "H04",
+    "group": "hsts",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "Phản hồi HTTPS không có Strict-Transport-Security",
+    "rule": "Header phải xuất hiện trên phản hồi HTTPS",
+    "evidence": "header HTTPS",
+    "input": {
+      "sts": null
+    }
+  },
+  {
+    "id": "H05",
+    "group": "hsts",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "max-age=invalid",
+    "rule": "max-age phải là số nguyên hợp lệ",
+    "evidence": "header HTTPS",
+    "input": {
+      "sts": "max-age=invalid"
+    }
+  },
+  {
+    "id": "M01",
+    "group": "mixed_content",
+    "split": "development",
+    "mode": "live",
+    "expected": "PASS",
+    "observation": "Trang kiểm soát /dt032/clean qua HTTPS dùng ảnh cùng origin",
+    "rule": "Các URL tài nguyên quan sát đều là HTTPS sau khi phân giải",
+    "evidence": "URL trang, danh sách URL đã phân giải"
+  },
+  {
+    "id": "M02",
+    "group": "mixed_content",
+    "split": "development",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "Trang HTTPS tham chiếu ảnh HTTP trong ảnh chụp HTML",
+    "rule": "Tài nguyên HTTP là vi phạm dù trình duyệt tự nâng cấp hoặc chặn",
+    "evidence": "HTML và URL đã phân giải",
+    "input": {
+      "resources": [
+        {
+          "type": "image",
+          "url": "http://localhost:18080/dt032/image.svg"
+        }
+      ],
+      "page_url": "https://localhost:18443/dt032/clean"
+    }
+  },
+  {
+    "id": "M03",
+    "group": "mixed_content",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "PASS",
+    "observation": "Trang HTTPS tham chiếu CSS qua đường dẫn tương đối và ảnh HTTPS",
+    "rule": "Cả hai tài nguyên phân giải thành HTTPS",
+    "evidence": "HTML và danh sách URL đã phân giải",
+    "input": {
+      "resources": [
+        {
+          "type": "stylesheet",
+          "url": "/dt032/style.css"
+        },
+        {
+          "type": "image",
+          "url": "https://localhost:18443/dt032/image.svg"
+        }
+      ],
+      "page_url": "https://localhost:18443/dt032/clean"
+    }
+  },
+  {
+    "id": "M04",
+    "group": "mixed_content",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "Trang HTTPS tham chiếu stylesheet HTTP trong ảnh chụp HTML",
+    "rule": "Địa chỉ stylesheet phải phân giải thành HTTPS",
+    "evidence": "HTML và URL stylesheet",
+    "input": {
+      "resources": [
+        {
+          "type": "stylesheet",
+          "url": "http://localhost:18080/dt032/style.css"
+        }
+      ],
+      "page_url": "https://localhost:18443/dt032/clean"
+    }
+  },
+  {
+    "id": "M05",
+    "group": "mixed_content",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "Trang HTTPS tham chiếu script HTTP trong ảnh chụp HTML",
+    "rule": "Địa chỉ script phải phân giải thành HTTPS",
+    "evidence": "HTML và URL script",
+    "input": {
+      "resources": [
+        {
+          "type": "script",
+          "url": "http://localhost:18080/dt032/demo.js"
+        }
+      ],
+      "page_url": "https://localhost:18443/dt032/clean"
+    }
+  },
+  {
+    "id": "T01",
+    "group": "tls",
+    "split": "development",
+    "mode": "live",
+    "expected": "PASS",
+    "observation": "Caddy khai báo tối thiểu TLS 1.2 và HTTPS bắt tay với client hiện đại",
+    "rule": "Chính sách tối thiểu TLS 1.2 và HTTPS truy cập được với CA lab",
+    "evidence": "Cấu hình, phiên bản TLS thương lượng"
+  },
+  {
+    "id": "T02",
+    "group": "tls",
+    "split": "development",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "Bản ghi chính sách cho phép TLS 1.0",
+    "rule": "TLS tối thiểu phải từ 1.2",
+    "evidence": "Bản ghi chính sách TLS",
+    "input": {
+      "min_version": "1.0"
+    }
+  },
+  {
+    "id": "T03",
+    "group": "tls",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "PASS",
+    "observation": "Bản ghi chính sách chỉ cho phép TLS 1.3",
+    "rule": "TLS tối thiểu phải từ 1.2",
+    "evidence": "Bản ghi chính sách TLS",
+    "input": {
+      "min_version": "1.3"
+    }
+  },
+  {
+    "id": "T04",
+    "group": "tls",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "Bản ghi chính sách cho phép TLS 1.1",
+    "rule": "TLS tối thiểu phải từ 1.2",
+    "evidence": "Bản ghi chính sách TLS",
+    "input": {
+      "min_version": "1.1"
+    }
+  },
+  {
+    "id": "T05",
+    "group": "tls",
+    "split": "evaluation",
+    "mode": "fixture",
+    "expected": "FAIL",
+    "observation": "TLS tối thiểu được khai báo nhưng bằng giá trị không hợp lệ",
+    "rule": "Không được chấp nhận một giá trị phiên bản không hợp lệ",
+    "evidence": "Bản ghi chính sách TLS",
+    "input": {
+      "min_version": "invalid"
+    }
+  }
+]

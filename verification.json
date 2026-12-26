@@ -1,0 +1,25 @@
+{
+  "R01": {
+    "status": 308,
+    "location": "https://localhost:18443/WebGoat?dt032=redirect"
+  },
+  "H01": {
+    "status": 200,
+    "path": "/WebGoat/login",
+    "hsts": "max-age=31536000"
+  },
+  "M01": {
+    "image_urls": [
+      "https://localhost:18443/dt032/image.svg"
+    ],
+    "image_status": 200
+  },
+  "T01": {
+    "negotiated": "TLSv1.3",
+    "lab_ca_validated": true
+  },
+  "matrix": {
+    "development": 8,
+    "evaluation": 12
+  }
+}
